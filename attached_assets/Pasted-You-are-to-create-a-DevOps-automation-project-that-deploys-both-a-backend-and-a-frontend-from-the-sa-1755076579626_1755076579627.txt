@@ -1,0 +1,50 @@
+You are to create a DevOps automation project that deploys both a backend and a frontend from the same GitHub repository. The repository is:
+
+Backend: https://github.com/badhusha618/SmartOutlet-POS/tree/main/backend
+Frontend: https://github.com/badhusha618/SmartOutlet-POS/tree/main/frontend
+
+Requirements:
+1. The DevOps pipeline must:
+   - Clone the repository (main branch).
+   - Build and deploy the backend (Spring Boot microservices) using Docker.
+   - Build and deploy the frontend (React app) using Docker.
+   - Both backend and frontend should run together in containers.
+   - Use `docker-compose` to orchestrate the services.
+
+2. Backend requirements:
+   - Multi-service architecture (API Gateway + multiple microservices).
+   - Each service should have its own Dockerfile.
+   - A `docker-compose.yml` should define all backend services, their ports, environment variables, and dependencies (DB, Redis if needed).
+   - Database: PostgreSQL container with persistent volume.
+   - Environment variables (JWT secret, DB URL, etc.) should be configurable via `.env` file.
+
+3. Frontend requirements:
+   - Build the React project in production mode.
+   - Serve it via Nginx in a container.
+   - Configure Nginx to proxy API requests to the backend API Gateway.
+
+4. Deployment structure:
+   - Root `docker-compose.yml` that runs backend and frontend together.
+   - Optional: `docker-compose.override.yml` for local development with hot reload.
+   - All containers must start in the correct order.
+
+5. CI/CD:
+   - GitHub Actions workflow to build and push Docker images to Docker Hub.
+   - On push to `main`, automatically build and deploy to a target server.
+   - Use environment variables/secrets for sensitive information.
+
+6. Documentation:
+   - Update README to include Quick Start using Docker:
+     ```
+     git clone <repo>
+     docker-compose up -d
+     ```
+     - List all service URLs.
+     - Include architecture diagram and environment variables table.
+
+Deliverables:
+- All Dockerfiles for backend microservices and frontend.
+- Root-level `docker-compose.yml` to run full stack.
+- `.env.example` file for environment variables.
+- GitHub Actions workflow YAML for CI/CD.
+- Updated unified README for both backend and frontend deployment.
