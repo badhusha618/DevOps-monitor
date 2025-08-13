@@ -4,6 +4,11 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Dashboard from "@/pages/dashboard";
+import Pipelines from "@/pages/pipelines";
+import Services from "@/pages/services";
+import Configuration from "@/pages/configuration";
+import Logs from "@/pages/logs";
+import Monitoring from "@/pages/monitoring";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -11,6 +16,11 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/pipelines" component={Pipelines} />
+      <Route path="/services" component={Services} />
+      <Route path="/configuration" component={Configuration} />
+      <Route path="/logs" component={Logs} />
+      <Route path="/monitoring" component={Monitoring} />
       <Route component={NotFound} />
     </Switch>
   );
